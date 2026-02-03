@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026贺岁视频</title>
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --deep-red: #b71c1c;
+            --gold: #ffcf4b;
+            --light-gold: #ffecb3;
+            --text-white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, var(--deep-red) 0%, var(--primary-red) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .banner {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(45deg, #b71c1c, #d32f2f, #8e0000);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .banner-title {
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            letter-spacing: 4px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .container {
+            padding: 0 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-player-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .info-box {
+            padding: 20px;
+        }
+
+        .video-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--light-gold);
+            text-align: center;
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, var(--light-gold), var(--gold));
+            color: var(--deep-red);
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            border: none;
+            margin-top: 15px;
+        }
+
+        #wechat-tip {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .wechat-arrow {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            width: 100px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.5;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="banner">
+        <div class="banner-title">2026 贺岁</div>
+    </div>
+
+    <div class="header">
+        <h1>贺岁视频预览与下载</h1>
+    </div>
+
+    <div class="container">
+        <div class="video-card">
+            <div class="video-player-box">
+                <video controls playsinline preload="metadata">
+                    <source
+                        src="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E7%8E%B0%E5%AE%9E%E4%B9%8B%E5%9B%B02video.mp4"
+                        type="video/mp4">
+                    您的浏览器不支持播放。
+                </video>
+            </div>
+            <div class="info-box">
+                <div class="video-title">现实之困</div>
+                <a href="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E7%8E%B0%E5%AE%9E%E4%B9%8B%E5%9B%B02video.mp4"
+                    download="现实之困.mp4" class="download-btn" onclick="handleDownload(event)">
+                    立即保存视频到手机
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 贺岁视频页
+    </div>
+
+    <div id="wechat-tip" onclick="hideTip()">
+        <svg class="wechat-arrow" viewBox="0 0 100 100">
+            <path d="M80 15 L95 5 M95 5 L85 5 M95 5 L95 15" stroke="white" stroke-width="4" fill="none" />
+            <path d="M20 80 Q 50 50 90 10" stroke="white" stroke-width="3" fill="none" stroke-dasharray="5,5" />
+        </svg>
+        <div style="margin-top: 120px; font-size: 1.3rem;">
+            请点击右上角 <b>•••</b><br>
+            选择 <b>“在浏览器中打开”</b><br>
+            即可下载视频
+        </div>
+    </div>
+
+    <script>
+        function isWechat() { return /MicroMessenger/i.test(window.navigator.userAgent); }
+        function handleDownload(e) {
+            if (isWechat()) {
+                e.preventDefault();
+                document.getElementById('wechat-tip').style.display = 'block';
+            }
+        }
+        function hideTip() { document.getElementById('wechat-tip').style.display = 'none'; }
+    </script>
+</body>
+
+</html>
