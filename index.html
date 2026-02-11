@@ -32,7 +32,7 @@
 
         .banner {
             width: 100%;
-            height: 180px;
+            padding: 40px 15px;
             background: linear-gradient(45deg, #b71c1c, #d32f2f, #8e0000);
             display: flex;
             flex-direction: column;
@@ -48,6 +48,13 @@
             font-weight: bold;
             text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
             letter-spacing: 4px;
+        }
+
+        .banner-subtitle {
+            font-size: 1rem;
+            color: var(--light-gold);
+            margin-top: 10px;
+            opacity: 0.9;
         }
 
         .header {
@@ -69,6 +76,7 @@
             border-radius: 18px;
             overflow: hidden;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin-bottom: 25px;
         }
 
         .video-player-box {
@@ -95,6 +103,14 @@
             text-align: center;
         }
 
+        .video-description {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
         .download-btn {
             display: block;
             width: 100%;
@@ -108,7 +124,6 @@
             border-radius: 12px;
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
             border: none;
-            margin-top: 15px;
         }
 
         #wechat-tip {
@@ -145,6 +160,7 @@
 
     <div class="banner">
         <div class="banner-title">2026 贺岁</div>
+        <div class="banner-subtitle">新春特辑 · 视频合集</div>
     </div>
 
     <div class="header">
@@ -152,19 +168,64 @@
     </div>
 
     <div class="container">
+        <!-- 视频 1 -->
         <div class="video-card">
             <div class="video-player-box">
                 <video controls playsinline preload="metadata">
-                    <source
-                        src="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E7%8E%B0%E5%AE%9E%E4%B9%8B%E5%9B%B02video.mp4"
+                    <source src="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E6%96%B0%E5%B9%B41.mp4"
                         type="video/mp4">
                     您的浏览器不支持播放。
                 </video>
             </div>
             <div class="info-box">
-                <div class="video-title">现实之困</div>
-                <a href="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E7%8E%B0%E5%AE%9E%E4%B9%8B%E5%9B%B02video.mp4"
-                    download="现实之困.mp4" class="download-btn" onclick="handleDownload(event)">
+                <div class="video-title">🎬 新年祝福 · 第一篇</div>
+                <div class="video-description">
+                    温馨的新年祝福视频，记录美好的节日瞬间，将这份喜悦与祝福传递给您。
+                </div>
+                <a href="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E6%96%B0%E5%B9%B41.mp4"
+                    download="新年祝福第一篇.mp4" class="download-btn" onclick="handleDownload(event)">
+                    立即保存视频到手机
+                </a>
+            </div>
+        </div>
+
+        <!-- 视频 2 -->
+        <div class="video-card">
+            <div class="video-player-box">
+                <video controls playsinline preload="metadata">
+                    <source src="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E6%96%B0%E5%B9%B42.mp4"
+                        type="video/mp4">
+                    您的浏览器不支持播放。
+                </video>
+            </div>
+            <div class="info-box">
+                <div class="video-title">🎬 新年祝福 · 第二篇</div>
+                <div class="video-description">
+                    充满节日气氛的贺岁剪辑，记录欢乐时光，祝您在新的一年里万事如意、阖家幸福。
+                </div>
+                <a href="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E6%96%B0%E5%B9%B42.mp4"
+                    download="新年祝福第二篇.mp4" class="download-btn" onclick="handleDownload(event)">
+                    立即保存视频到手机
+                </a>
+            </div>
+        </div>
+
+        <!-- 视频 3 -->
+        <div class="video-card">
+            <div class="video-player-box">
+                <video controls playsinline preload="metadata">
+                    <source src="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E9%99%A4%E5%A4%95.mp4"
+                        type="video/mp4">
+                    您的浏览器不支持播放。
+                </video>
+            </div>
+            <div class="info-box">
+                <div class="video-title">🎬 除夕夜 · 团圆时刻</div>
+                <div class="video-description">
+                    除夕之夜的美好回忆，一家人团聚的温馨时光，祝您新春快乐、马年大吉！
+                </div>
+                <a href="https://new-year-videos.oss-cn-beijing.aliyuncs.com/%E9%99%A4%E5%A4%95.mp4"
+                    download="除夕夜团圆时刻.mp4" class="download-btn" onclick="handleDownload(event)">
                     立即保存视频到手机
                 </a>
             </div>
